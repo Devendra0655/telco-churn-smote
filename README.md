@@ -17,14 +17,20 @@ The script also accepts a CSV path through `--data`.
 ## Project structure
 ```text
 telco-churn-smote/
-├── artifacts/          # Saved model and preprocessing pipeline
+├── artifacts/          # Saved models and preprocessing pipeline
 ├── data/               # Put the downloaded CSV here
-├── reports/            # Metrics, class distribution, comparison report
+├── reports/            # Metrics, class distribution, comparison report, run log
 ├── src/
-│   └── train.py
+│   ├── config.py       # Paths, constants, logging
+│   ├── data.py         # Loading, cleaning, class distribution
+│   ├── features.py     # Preprocessing pipeline
+│   ├── evaluate.py     # Metrics and distribution plot
+│   ├── report.py       # Markdown before/after report
+│   └── train.py        # CLI entry point
 ├── tests/
 │   └── test_data.py
 ├── .gitignore
+├── pytest.ini
 ├── requirements.txt
 └── README.md
 ```
@@ -52,6 +58,8 @@ Optional custom dataset path:
 python -m src.train --data "C:\path\to\WA_Fn-UseC_-Telco-Customer-Churn.csv"
 ```
 
+Hyperparameters can be overridden: `--n-estimators 500 --seed 7 --test-size 0.25`.
+
 ## Methodology
 1. Load the Telco dataset and print/save the original target distribution.
 2. Remove `customerID` because it is an identifier, not a predictive feature.
@@ -70,6 +78,8 @@ After running, check:
 - `reports/class_distribution.csv`
 - `reports/before_after_metrics.csv`
 - `reports/before_after_report.md`
+- `reports/run.log`
+- `artifacts/random_forest_baseline.joblib`
 - `artifacts/random_forest_smote.joblib`
 - `artifacts/preprocessor.joblib`
 - `artifacts/feature_columns.json`

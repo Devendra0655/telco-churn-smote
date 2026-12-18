@@ -3,7 +3,7 @@
 ## Experimental setup
 - Dataset: IBM Telco Customer Churn (`WA_Fn-UseC_-Telco-Customer-Churn.csv`)
 - Target: `Churn` (positive class: `Yes`)
-- Split: 80% training / 20% test, stratified, random_state=42
+- Split: 80% train / 20% test, stratified, random_state=42
 - Models: RandomForestClassifier, 300 trees, random_state=42
 - SMOTE: applied to the preprocessed training partition only
 - Test set: untouched; used only for final evaluation
@@ -21,4 +21,4 @@
 - F1-score: +0.0376 (+3.76 percentage points)
 
 ## Conclusion
-SMOTE's effect must be judged from the untouched test-set results above. A recall increase means more actual churners were identified; a precision decrease means more non-churners may have been flagged. F1 summarizes the precision-recall trade-off. Report the measured outcome rather than assuming SMOTE improved every metric.
+Judge SMOTE by the untouched test-set results above. Higher recall means more actual churners were caught; lower precision means more non-churners were flagged. F1 summarizes that trade-off.
